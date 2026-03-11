@@ -1,0 +1,16 @@
+services:
+  eyeguard:
+    build: .
+    container_name: eyeguard
+    restart: unless-stopped
+    # Webcam access
+    devices:
+      - /dev/video0:/dev/video0
+    # Audio: share host PulseAudio socket
+    volumes:
+      - ${XDG_RUNTIME_DIR:-/run/user/1000}/pulse:/run/user/1000/pulse:ro
+      - ${HOME}/.config/eyeguard:/root/.config/eyeguard
+    environment:
+      - PULSE_SERVER=unix:/run/user/1000/pulse/native
+    # Default: headless mode
+    command: ["--headless"]
