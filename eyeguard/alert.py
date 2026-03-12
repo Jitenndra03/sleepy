@@ -162,7 +162,7 @@ class AlertManager:
                 try:
                     volume = self._cfg.alarm.volume
                     # Write volume-scaled WAV to temp file
-                    tmp_wav = Path(self._tmp_dir) / f"scaled_{filename}"
+                    tmp_wav = Path(self._tmp_dir) / f"scaled_{Path(filename).name}"
                     if not _write_scaled_wav(path, tmp_wav, volume):
                         print("\a", end="", flush=True)
                         return
